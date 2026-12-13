@@ -4,7 +4,7 @@
    ========================================================================== */
 
 :root {
-  --bg-primary: #FAF6F0;
+  --bg-primary: #FBF9F4;
   --bg-secondary: #F2EBE0;
   --bg-card: #FFFFFF;
   --bg-dark: #102B2A;
@@ -94,7 +94,7 @@ a:hover {
   top: 0;
   z-index: 100;
   min-height: var(--nav-height);
-  background: rgba(250, 246, 240, 0.88);
+  background: rgba(255, 254, 250, 0.96);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-subtle);
@@ -194,61 +194,127 @@ a:hover {
   50% { transform: scale(1.35); opacity: 0.55; }
 }
 
-/* ==========================================================================
-   Top Phase Strip (Phase 01 / 02 / 03 Standalone Cards)
-   ========================================================================== */
-.phases-top-section {
-  padding: 32px 0 12px;
+/* Riverside photo gallery */
+.cover, .phase-photo { position: relative; overflow: hidden; }
+.cover { background: #102f36; color: white; }
+.cover-photo, .cover::after, .phase-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-
-.phase-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+.cover-photo { left: auto; width: 70%; object-position: 26% 52%; }
+.cover::after {
+  content: "";
+  background: linear-gradient(90deg, #102f36 30%, rgba(16,47,54,.68) 39%, transparent 60%),
+              linear-gradient(transparent 65%, rgba(7,27,30,.65));
 }
-
-.phase-item {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-top: 4px solid var(--accent-teal);
-  border-radius: var(--radius-lg);
-  padding: 22px 24px;
-  box-shadow: var(--shadow-sm);
+.cover-inner {
+  position: relative;
+  z-index: 1;
+  height: clamp(430px, 34vw, 560px);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  padding-block: 28px;
 }
-
-.phase-item.phase-highlight {
-  border-top-color: var(--accent-gold);
+.cover-copy { margin-block: auto; }
+.kicker, .overview-heading span, .phase-photo span {
+  font: 700 .78rem var(--font-sans);
+  letter-spacing: .2em;
 }
-
-.phase-item.phase-finale {
-  border-top-color: var(--accent-coral);
+.kicker { color: #ffda92; display: flex; align-items: center; gap: 14px; }
+.kicker::before { content: ""; width: 40px; height: 2px; background: currentColor; }
+.cover h1 {
+  margin: 14px 0 20px;
+  font: 700 clamp(3.6rem,5.2vw,5rem)/1.25 var(--font-serif);
+  letter-spacing: .08em;
 }
-
-.phase-date {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+.cover svg, .phase-item svg {
+  width: 1.2em;
+  height: 1.2em;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+.trip-dates, .explore, .slide-controls, .location, .phase-date, .travellers {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.trip-dates { font-size: 1.05rem; letter-spacing: .07em; font-weight: 500; }
+.explore {
+  width: fit-content;
+  margin-top: 30px;
+  padding: 12px 23px;
+  gap: 20px;
+  background: #ffda92;
+  border-radius: 30px;
+  color: #102f36;
   font-weight: 700;
-  color: var(--accent-gold);
-  letter-spacing: 0.04em;
+  font-size: .94rem;
 }
-
-.phase-name {
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 1.22rem;
-  color: var(--text-primary);
-  line-height: 1.3;
+.explore:hover { background: #ffe9bf; color: #102f36; }
+.photo-bar, .phase-copy h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
-
-.phase-people {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin-top: 2px;
+.slide-controls { font: 500 .8rem var(--font-mono); color: #cedbdc; }
+.slide-controls button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #ffffff80;
+  width: 38px;
+  height: 38px;
+  background: #12323244;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
 }
+.slide-controls button:hover { background: #ffffff38; }
+.slide-index { margin-left: 10px; color: white; }
+.slide-rule { width: 52px; height: 1px; background: #ffffff80; }
+.location { font-size: .88rem; font-weight: 600; text-shadow: 0 1px 4px #000; }
+.overview { padding-top: 38px; }
+.overview-heading { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+.overview-heading span { color: #986517; }
+.overview-heading::after { content: ""; flex: 1; height: 1px; background: var(--border-gold); }
+.phase-strip { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
+.phase-item {
+  overflow: hidden;
+  background: white;
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  color: var(--accent-teal);
+}
+.phase-photo { aspect-ratio: 2.05; }
+.phase-photo img { transition: transform .5s ease; }
+.phase-item:hover img { transform: scale(1.05); }
+.phase-photo span {
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  color: white;
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: .7rem;
+  letter-spacing: .13em;
+  background: #0c272ac9;
+}
+.phase-copy { padding: 18px 21px 22px; }
+.phase-date, .travellers { font-size: .83rem; font-weight: 600; gap: 7px; }
+.phase-date { color: #94611b; }
+.phase-copy h3 { font: 700 1.45rem var(--font-serif); margin: 5px 0; }
+.phase-copy h3 svg { width: 21px; }
+.phase-copy p { color: var(--text-secondary); font-size: .88rem; margin: 0 0 15px; }
+.travellers { border-top: 1px solid var(--border-subtle); padding-top: 12px; color: var(--text-secondary); }
+.credits { margin-top: 20px; overflow-wrap: anywhere; }
+.credits summary { cursor: pointer; }
+.credits a { color: #ffda92; text-decoration: underline; }
 
 .flight-group-label {
   display: inline-flex;
@@ -821,7 +887,7 @@ a:hover {
 
 .day-banner-img {
   width: 100%;
-  height: 230px;
+  height: clamp(200px, 27vw, 360px);
   object-fit: cover;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -1425,7 +1491,6 @@ a:hover {
    Responsive Design
    ========================================================================== */
 @media (max-width: 980px) {
-  .phase-strip,
   .flights-grid,
   .nye-grid,
   .rec-grid,
@@ -1436,9 +1501,7 @@ a:hover {
   .budget-summary-card {
     position: static;
   }
-  .nav-links {
-    display: none;
-  }
+
   .hotel-banner {
     grid-template-columns: 1fr;
   }
@@ -1513,4 +1576,59 @@ a:hover {
     font-weight: 600;
     color: var(--text-secondary);
   }
+}
+
+@media (max-width: 1100px) {
+  .nav-inner { flex-wrap: wrap; gap: 6px; }
+  .nav-links { order: 3; width: 100%; justify-content: center; }
+  html { scroll-padding-top: 128px; }
+}
+@media (max-width: 850px) {
+  .phase-strip { gap: 12px; }
+  .phase-copy { padding: 14px; }
+  .phase-photo { aspect-ratio: 1.4; }
+  .phase-copy h3 { font-size: 1.15rem; }
+  .nav-links a { padding-inline: 9px; }
+}
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  html { scroll-padding-top: 78px; }
+  .cover-inner { height: 465px; padding-block: 24px; justify-content: flex-end; }
+  .cover-photo { width: 100%; object-position: left center; }
+  .cover::after { background: linear-gradient(transparent 20%, #051e2480 45%, #051e24ed); }
+  .cover-copy { margin: 0 0 27px; }
+  .cover h1 { font-size: 2.7rem; margin: 9px 0 12px; }
+  .kicker { font-size: .68rem; }
+  .trip-dates { font-size: .9rem; }
+  .explore { margin-top: 20px; padding: 10px 18px; }
+  .slide-rule { width: 22px; }
+  .location { font-size: .74rem; gap: 4px; }
+  .slide-controls { gap: 6px; }
+  .slide-index { margin-left: 3px; }
+  .overview { padding-top: 26px; }
+  .overview-heading { margin-bottom: 16px; gap: 12px; }
+  .overview-heading span { font-size: .66rem; }
+  .phase-strip { gap: 18px; }
+  .phase-photo { aspect-ratio: 2.2; }
+  .phase-copy { padding: 16px 18px; }
+  .phase-copy h3 { font-size: 1.3rem; }
+  .day-title-group { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .hotel-banner { grid-template-columns: minmax(0,1fr); padding: 18px; }
+  .status-chip, .btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .day-card-header, .timeline, .bp-body { padding: 18px 14px; }
+  .bp-route { gap: 6px; overflow-wrap: anywhere; }
+  .bp-port-name, .bp-date { font-size: .73rem; }
+  .section { padding: 36px 0; }
+  .section-title { line-height: 1.4; }
+  .timeline-item { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 375px) {
+  .brand-eyebrow, .slide-rule, .slide-index { display: none; }
+  .slide-controls { font-size: 0; }
+  .countdown-pill { padding-inline: 6px; font-size: .66rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .phase-photo img { transition: none; }
+  .countdown-dot { animation: none; }
 }

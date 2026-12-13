@@ -7,7 +7,7 @@
   <meta name="description" content="2026/12/31–2027/01/06 曼谷四人行旅遊網站：航班與沙吞住宿資訊、暹羅天地（ICONSIAM）跨年攻略、6日行程表、推薦清單、台幣預估花費與行前準備。" />
   <meta property="og:title" content="曼谷四人行" />
   <meta property="og:description" content="12/31–1/6 雙組航班與住宿、暹羅天地（ICONSIAM）跨年煙火攻略、W Bangkok 元旦聚餐、6日行程表與台幣預算計算機！" />
-  <meta property="og:image" content="assets/w-bangkok-kitchen-table.jpg" />
+  <meta property="og:image" content="assets/wat-arun.webp" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
   <!-- Google Fonts -->
@@ -25,7 +25,7 @@
       <a href="#top" class="brand">
         <img src="assets/favicon.svg" alt="BKK Logo" class="brand-mark" />
         <div class="brand-text">
-          <span class="brand-eyebrow">BANGKOK TRIP ’26–’27</span>
+          <span class="brand-eyebrow">BANGKOK  ’26–’27</span>
           <span class="brand-title">曼谷四人行</span>
         </div>
       </a>
@@ -33,8 +33,8 @@
       <nav class="nav-links" aria-label="主要導覽">
         <a href="#flights">航班＆住宿</a>
         <a href="#nye-guide">跨年攻略</a>
-        <a href="#itinerary">6日行程表</a>
-        <a href="#recommendations">推薦＆夜市PK</a>
+        <a href="#itinerary">六日行程</a>
+        <a href="#recommendations">美食與景點</a>
         <a href="#budget">預估花費</a>
         <a href="#checklist">行前準備</a>
       </nav>
@@ -47,26 +47,59 @@
   </header>
 
   <main id="top">
-    <!-- Top Standalone Phase 1 / 2 / 3 Blocks -->
-    <section class="phases-top-section">
-      <div class="container">
-        <div class="phase-strip">
-          <div class="phase-item">
-            <div class="phase-date">PHASE 01 · 12/31 (四)</div>
-            <div class="phase-name">沙吞區（Sathorn）入住 ＆ 暹羅天地（ICONSIAM）跨年煙火</div>
-            <div class="phase-people">👫 我 ＆ 偉琪（雙人跨年夜）</div>
-          </div>
-          <div class="phase-item phase-highlight">
-            <div class="phase-date">PHASE 02 · 1/1 (五) – 1/3 (日) 中午</div>
-            <div class="phase-name">曼谷 W 酒店（W Bangkok）午餐・大皇宮（The Grand Palace）・奶昔大哥（Shake Shack）</div>
-            <div class="phase-people">🙌 四人合體（我、偉琪、文洋、阿徹）</div>
-          </div>
-          <div class="phase-item phase-finale">
-            <div class="phase-date">PHASE 03 · 1/3 (日) 下午 – 1/5 (二)</div>
-            <div class="phase-name">曼谷綠肺（Bang Krachao）單車・水上市場・吞武里區（Thonburi）慢活</div>
-            <div class="phase-people">👫 我 ＆ 偉琪（1/6 01:50 返台）</div>
-          </div>
+    <section class="cover" aria-label="曼谷風景">
+      <img class="cover-photo" fetchpriority="high" src="assets/wat-arun.webp" alt="昭披耶河上的渡船與鄭王廟" />
+      <div class="container cover-inner">
+        <div class="cover-copy">
+          <div class="kicker">BANGKOK, THAILAND</div>
+          <h1>曼谷四人行</h1>
+          <div class="trip-dates"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18"/></svg> 2026.12.31 — 2027.01.06</div>
+          <a class="explore" href="#itinerary" data-start="all">查看六日行程 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
+        <div class="photo-bar">
+          <div class="slide-controls">
+            <button aria-label="上一張風景" data-step="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+            <button aria-label="下一張風景" data-step="1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+            <span class="slide-index">01</span><span class="slide-rule"></span>03
+          </div>
+          <span class="location" aria-live="polite"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>鄭王廟 · Wat Arun</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container overview">
+      <div class="overview-heading">
+        <h2 class="section-title">旅程概覽</h2>
+        <span>TRIP OVERVIEW</span>
+      </div>
+      <div class="phase-strip">
+        <a class="phase-item" href="#itinerary" data-start="day1">
+          <div class="phase-photo"><img src="assets/hero-iconsiam-nye.jpg" alt="" /><span>PHASE 01</span></div>
+          <div class="phase-copy">
+            <div class="phase-date"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18"/></svg>12/31</div>
+            <h3>雙人跨年夜 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+            <p>沙吞入住・ICONSIAM 河畔煙火</p>
+            <div class="travellers"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4a4 4 0 0 1 0 7m1 4q4 1 4 6"/></svg>我、偉琪</div>
+          </div>
+        </a>
+        <a class="phase-item" href="#itinerary" data-start="day2">
+          <div class="phase-photo"><img src="assets/grand-palace.webp" alt="" /><span>PHASE 02</span></div>
+          <div class="phase-copy">
+            <div class="phase-date"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18"/></svg>1/1 – 1/3 中午</div>
+            <h3>四人漫遊曼谷 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+            <p>W 酒店元旦午餐・大皇宮・Shake Shack</p>
+            <div class="travellers"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4a4 4 0 0 1 0 7m1 4q4 1 4 6"/></svg>我、偉琪、文洋、阿徹</div>
+          </div>
+        </a>
+        <a class="phase-item" href="#itinerary" data-start="day4">
+          <div class="phase-photo"><img src="assets/bang-krachao-cycling.jpg" alt="" /><span>PHASE 03</span></div>
+          <div class="phase-copy">
+            <div class="phase-date"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18"/></svg>1/3 下午 – 1/5</div>
+            <h3>雙人慢旅行 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+            <p>綠肺單車・水上市場・吞武里</p>
+            <div class="travellers"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4a4 4 0 0 1 0 7m1 4q4 1 4 6"/></svg>我、偉琪・1/6 01:50 返台</div>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -76,7 +109,7 @@
         <div class="section-header">
           <div>
             <div class="section-eyebrow">FLIGHTS &amp; ACCOMMODATION</div>
-            <h2 class="section-title">雙方航班資訊與已訂住宿</h2>
+            <h2 class="section-title">航班與住宿</h2>
             <p class="section-desc">1/1–1/3 四人一起住在沙吞區（Sathorn）同一間曼谷沙吞智選假日酒店（Holiday Inn Express Bangkok Sathorn），走路 4 分鐘就到曼谷 W 酒店（W Bangkok）！</p>
           </div>
         </div>
@@ -288,7 +321,7 @@
       <div class="container">
         <div class="nye-spotlight">
           <div class="section-eyebrow">NEW YEAR’S EVE TACTICAL GUIDE · 12/31 特別企劃</div>
-          <h2 class="section-title">12/31 機場直奔沙吞區（Sathorn）✕ 跨年晚餐 ✕ 暹羅天地（ICONSIAM）煙火散場攻略</h2>
+          <h2 class="section-title">跨年夜攻略・從機場到 ICONSIAM</h2>
           <p class="section-desc">
             18:25 抵達曼谷蘇凡納布機場（Suvarnabhumi Airport, BKK）後預計 19:30–19:45 入境領完行李。沙吞區（Sathorn）的黃絲帶山精品套房公寓（Yellow Ribbon Hills Boutique Suites）距離暹羅天地（ICONSIAM）僅隔昭披耶河（Chao Phraya River），空鐵僅 4 站：
           </p>
@@ -400,7 +433,7 @@
         <div class="section-header">
           <div>
             <div class="section-eyebrow">6-DAY ITINERARY</div>
-            <h2 class="section-title">六日行程規劃（更新版）</h2>
+            <h2 class="section-title">六日行程</h2>
             <p class="section-desc">
               已整合文洋建議的 <strong>1/1 曼谷 W 酒店（W Bangkok）13:00 元旦午餐＋百貨按摩</strong>、<strong>1/2 大皇宮（The Grand Palace）河岸漫遊</strong>、四人合體吃 <strong>奶昔大哥漢堡（Shake Shack）</strong>，以及 <strong>1/3 下午曼谷綠肺（Bang Krachao）單車漫遊</strong>！
             </p>
@@ -421,7 +454,7 @@
         <div class="section-header">
           <div>
             <div class="section-eyebrow">CURATED LIST &amp; NIGHT MARKET PK</div>
-            <h2 class="section-title">精選推薦 List ＆ 曼谷夜市大比較</h2>
+            <h2 class="section-title">美食、景點與夜市比較</h2>
             <p class="section-desc">
               所有地點皆標註「中文（英文）」方便對照地圖與叫車，並附上觀光與在地夜市的挑選比較表！
             </p>
@@ -590,6 +623,18 @@
         <span>點擊任意地址按鈕即可複製英文地址給 Grab / 計程車司機</span>
       </div>
     </div>
+    <details class="container credits">
+      <summary>實景攝影與授權</summary>
+      <p>以下照片來自 Wikimedia Commons，經縮放與 WebP 轉檔，依版面裁切顯示。各照片沿用原授權。</p>
+      <ul>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Wat_Arun_8.jpg">Wat Arun 8</a> · Athichitra · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:4Y1A1159_Bangkok_%2833536795515%29.jpg">4Y1A1159 Bangkok</a> · Ninara · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Grand_Palace_Bangkok_%28173279731%29.jpeg">Grand Palace Bangkok</a> · Anindya Indira Putri · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Understanding_the_%22floating_market%22_%2815801439261%29.jpg">Understanding the “floating market”</a> · Roberto Faccenda · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Talad_Rom_Hoop_%28II%29.jpg">Talad Rom Hoop (II)</a> · Supanut Arunoprayote · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:0005574_-_Wat_Phra_Kaew_006.jpg">0005574 - Wat Phra Kaew 006</a> · Preecha.MJ · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      </ul>
+    </details>
   </footer>
 
   <!-- Mobile Quick Bottom Bar -->

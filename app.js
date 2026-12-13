@@ -123,6 +123,7 @@
     },
     {
       id: 'day2',
+      banner: 'assets/skyline.webp',
       dayNum: 'DAY 02',
       date: '01/01 (五)',
       title: '智選假日酒店四人會合 ➔ 曼谷 W 酒店（W Bangkok）元旦午餐 ➔ 逛百貨＋按摩＋Shake Shack',
@@ -172,6 +173,7 @@
     },
     {
       id: 'day3',
+      banner: 'assets/grand-palace.webp',
       dayNum: 'DAY 03',
       date: '01/02 (六)',
       title: '大皇宮 ＆ 玉佛寺（The Grand Palace）➔ 塔田碼頭河岸漫步（Tha Tien Pier）➔ 曼谷夜市',
@@ -197,6 +199,8 @@
           time: '13:45 – 16:45',
           title: '塔田碼頭河岸漫步（Tha Tien Pier）＆ 臥佛寺／鄭王廟景觀咖啡廳（Wat Pho & Wat Arun）',
           tag: '昭披耶河岸風光',
+          image: 'assets/wat-arun.webp',
+          imageCaption: '從昭披耶河眺望鄭王廟',
           desc: '走出大皇宮南側就是極具老城韻味的塔田碼頭區（Tha Tien），可在河岸景觀餐廳吃泰式午餐、喝冰咖啡遠眺對岸純白壯麗的鄭王廟（Wat Arun），或搭渡輪 3 分鐘過河近距離拍鄭王廟瓷磚佛塔、順遊臥佛寺（Wat Pho）。',
           mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tha+Tien+Pier+Bangkok'
         },
@@ -266,6 +270,7 @@
     },
     {
       id: 'day5',
+      banner: 'assets/floating-market.webp',
       dayNum: 'DAY 05',
       date: '01/04 (一)',
       title: '近郊雙經典一日遊：丹嫩莎朵水上市場（Damnoen Saduak）＆ 美功鐵道市場（Maeklong）',
@@ -277,6 +282,8 @@
           time: '08:00 – 15:30',
           title: 'Klook 丹嫩莎朵水上市場（Damnoen Saduak Floating Market）＆ 美功鐵道市場（Maeklong Railway Market）',
           tag: '預計預訂 · NT$ 974/人',
+          image: 'assets/maeklong.webp',
+          imageCaption: '美功鐵道市場的列車與攤位',
           desc: '市區集合搭冷氣專車出發：① 搭乘手搖船穿梭熱鬧的「丹嫩莎朵水上市場（Damnoen Saduak Floating Market）」吃船上現煮米粉湯與椰子冰 ② 親眼見證「美功鐵道市場（Maeklong Railway Market）」火車鳴笛貼身進站、攤販 30 秒極速收棚奇景！',
           mapUrl: 'https://www.google.com/maps/search/?api=1&query=Maeklong+Railway+Market'
         },
@@ -352,6 +359,24 @@
     }
   ];
 
+  const scenes = [
+    ['wat-arun', '鄭王廟 · Wat Arun', '昭披耶河上的渡船與鄭王廟'],
+    ['skyline', '曼谷市景 · Bangkok', '曼谷市中心的天際線'],
+    ['palace-night', '玉佛寺 · Wat Phra Kaew', '夜幕下的玉佛寺與河面倒影']
+  ];
+  let sceneIndex = 0;
+  const cover = document.querySelector('.cover-photo');
+  document.querySelectorAll('[data-step]').forEach(button => {
+    button.addEventListener('click', () => {
+      sceneIndex = (sceneIndex + Number(button.dataset.step) + scenes.length) % scenes.length;
+      const [file, label, description] = scenes[sceneIndex];
+      cover.src = `assets/${file}.webp`;
+      cover.alt = description;
+      document.querySelector('.location span').textContent = label;
+      document.querySelector('.slide-index').textContent = String(sceneIndex + 1).padStart(2, '0');
+    });
+  });
+
   // Render Day Tabs & Itinerary Cards
   const dayTabsEl = document.getElementById('day-tabs');
   const itineraryListEl = document.getElementById('itinerary-list');
@@ -377,13 +402,13 @@
 
     itineraryListEl.innerHTML = list
       .map((day) => {
-        const bannerHtml = day.banner ? `<img src="${day.banner}" alt="${day.title}" class="day-banner-img" />` : '';
+        const bannerHtml = day.banner ? `<img loading="lazy" src="${day.banner}" alt="${day.title}" class="day-banner-img" />` : '';
         const eventsHtml = day.events
           .map((ev, idx) => {
             const eventVisualHtml = ev.image
               ? `
                 <div class="event-visual-wrap">
-                  <img src="${ev.image}" alt="${ev.title}" />
+                  <img loading="lazy" src="${ev.image}" alt="${ev.imageCaption || ev.title}" />
                   ${ev.imageCaption ? `<div class="event-visual-caption">${ev.imageCaption}</div>` : ''}
                 </div>
               `
@@ -456,6 +481,14 @@
       })
       .join('');
   }
+
+  document.querySelectorAll('[data-start]').forEach(link => {
+    link.addEventListener('click', () => {
+      currentDayFilter = link.dataset.start;
+      renderDayTabs();
+      renderItinerary();
+    });
+  });
 
   dayTabsEl?.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-day]');
